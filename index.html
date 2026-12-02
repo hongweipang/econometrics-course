@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计量经济学基础理论与应用 · 一流课程配套教材辅助教学网站</title>
+<meta name="description" content="西藏自治区一流课程《计量经济学》配套教材《计量经济学基础理论与应用》（巩艳红、庞洪伟主编，西南交通大学出版社出版）辅助教学网站：按章节组织知识点、配套练习、参考答案与自检清单。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="展开章节目录">☰</button>
+    <a class="brand" href="#" id="brandLink">
+      <span class="brand-mark">Σ</span>
+      <span class="brand-text">
+        <strong>计量经济学基础理论与应用</strong>
+        <small>西藏自治区一流课程 · 配套教材辅助教学网站</small>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <div class="top-progress" title="全课程学习进度">
+        <span class="top-progress-label">总进度</span>
+        <div class="top-progress-track"><div class="top-progress-fill" id="topProgressFill"></div></div>
+        <span class="top-progress-num" id="topProgressNum">0%</span>
+      </div>
+      <button class="icon-btn" id="resetBtn" title="清除学习记录">重置进度</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- 侧边栏章节目录 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-title">课程目录</div>
+      <div class="sidebar-sub" id="sidebarSub">共 11 章</div>
+    </div>
+    <nav class="chapter-nav" id="chapterNav"></nav>
+    <div class="sidebar-foot">
+      <div class="tip-box">
+        <b>自学建议</b>
+        <p>先读知识点 → 再做练习 → 最后对照自检清单。勾选后进度自动保存在本机。</p>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-mask" id="sidebarMask"></div>
+
+  <!-- 主内容 -->
+  <main class="main" id="main">
+
+    <!-- 首页 -->
+    <section class="home-view" id="homeView">
+      <div class="hero">
+        <div class="hero-badge">西藏自治区一流课程 · 配套教材辅助教学网站</div>
+        <h1>计量经济学<br><span>基础理论与应用</span></h1>
+        <p class="hero-lead">本网站是西藏自治区一流课程《计量经济学》配套教材的辅助教学平台，按章节组织知识点、配套练习与自检清单，帮助学生在没有视频的情况下也能一步一步把计量经济学学扎实。</p>
+        <div class="hero-meta">
+          <span>一流课程：西藏自治区《计量经济学》</span>
+          <span>教材主编：巩艳红、庞洪伟</span>
+          <span>出版社：西南交通大学出版社</span>
+          <span>覆盖：第 1—11 章</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="startBtn">从第一章开始 →</button>
+          <button class="btn btn-ghost" id="continueBtn" style="display:none">继续上次学习 →</button>
+        </div>
+      </div>
+
+      <!-- 教材信息卡 -->
+      <div class="book-banner">
+        <a class="book-cover" href="assets/textbook-cover.webp" target="_blank" rel="noopener" title="点击查看教材封面大图">
+          <picture>
+            <source srcset="assets/textbook-cover.webp" type="image/webp">
+            <img src="assets/textbook-cover.jpg" alt="《计量经济学基础理论与应用》教材封面，巩艳红、庞洪伟主编，西南交通大学出版社出版" width="900" height="1281">
+          </picture>
+        </a>
+        <div class="book-info">
+          <div class="book-tag">配套教材 · 出版信息</div>
+          <h2>《计量经济学基础理论与应用》</h2>
+          <div class="book-meta">
+            <span><b>主　编</b>　巩艳红、庞洪伟</span>
+            <span><b>出版社</b>　西南交通大学出版社</span>
+            <span><b>适用课程</b>　西藏自治区一流课程《计量经济学》</span>
+          </div>
+          <p>本网站为该教材的辅助教学平台，按教材章节顺序组织知识点精讲、配套练习、参考答案与自检清单，可供课前预习、课后自学与复习巩固使用。</p>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="section-heading">
+        <h2>章节导航</h2>
+        <p>点击任意章节进入学习</p>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+
+      <div class="section-heading">
+        <h2>怎么用这个网站</h2>
+      </div>
+      <div class="howto-grid">
+        <div class="howto-card"><span class="step-num">1</span><h3>读知识点</h3><p>每章把教材与课件要点整理成图文卡片，含公式、表格和 Stata 命令，按顺序读一遍。</p></div>
+        <div class="howto-card"><span class="step-num">2</span><h3>做练习</h3><p>先自己想再看答案。点击"查看答案"展开参考答案，检验是否真的理解。</p></div>
+        <div class="howto-card"><span class="step-num">3</span><h3>对照自检清单</h3><p>逐条勾选是否掌握，勾选状态会保存在本机浏览器里，随时接着学。</p></div>
+        <div class="howto-card"><span class="step-num">4</span><h3>回看原始课件</h3><p>每章提供课件与练习册链接，需要看完整推导时点开核对。</p></div>
+      </div>
+
+      <div class="notice">
+        <b>说明：</b>本站是西藏自治区一流课程《计量经济学》配套教材《计量经济学基础理论与应用》（巩艳红、庞洪伟主编，西南交通大学出版社出版）的辅助教学网站。知识点与练习题依据课件及配套练习与参考答案整理，用于课程自学；若课件中的数值或符号有更新，请以原始资料为准。
+      </div>
+    </section>
+
+    <!-- 章节详情 -->
+    <section class="chapter-view" id="chapterView" style="display:none"></section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
