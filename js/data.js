@@ -104,6 +104,31 @@ xtset province year // 面板数据：声明个体变量与时间变量</code></
         '能用 save 与 replace 正确保存数据',
         '能用 summarize / describe 查看数据结构与统计量',
         '能对时间序列与面板数据分别声明 tsset 与 xtset'
+      ],
+      practiceQuestions: [
+        '在 Stata 中手动录入三个变量 x、y、z 的数据并保存为 dta 文件，应依次使用哪些命令？',
+        '要把第一行为变量名的 Excel 表 N1.xls 读入 Stata，命令如何写？若不写 firstrow 选项会有什么不同？',
+        'summarize 命令给出哪五个统计量？如何只查看 price 和 mpg 两个变量？',
+        'use、sysuse、webuse 三条命令分别用于调入什么来源的数据？',
+        '对面板数据声明个体变量 province、时间变量 year 的命令是什么？时间序列数据又如何声明？',
+        'save 命令中 replace 选项的作用是什么？不加会出现什么问题？'
+      ],
+      stataApplications: [
+        {
+          title: '手动录入并保存数据',
+          desc: '用 input 从键盘录入三变量数据，保存后重新调入内存。',
+          code: 'clear\ninput x y z\n1 2 3\n4 5 6\n7 8 9\nend\nsave mydata, replace\nuse mydata, clear'
+        },
+        {
+          title: '导入 Excel 并生成描述统计',
+          desc: '把第一行作变量名的 Excel 表读入，查看数据结构与基本统计量。',
+          code: 'import excel N1.xls, clear firstrow\ndescribe\nsummarize\nlist in 1/5'
+        },
+        {
+          title: '声明面板与时间序列结构',
+          desc: '用 tsset 声明时间变量、xtset 声明个体与时间变量，为滞后与面板命令做准备。',
+          code: 'tsset year\nxtset province year'
+        }
       ]
     },
 
@@ -206,6 +231,31 @@ OLS:  b2hat = sum(x_i*y_i)/sum(x_i^2) ; b1hat = Ybar - b2hat*Xbar
         '能计算 TSS、ESS、RSS 与 R² 并正确解读',
         '能做 t 检验与 F 检验，说明 P 值含义',
         '能区分平均值预测与个别值预测，判断预测的适用条件'
+      ],
+      practiceQuestions: [
+        '从研究目的、变量处理方式和能否进行预测三个方面，说明相关分析与回归分析的区别。',
+        '写出简单线性回归的总体回归函数（PRF）与样本回归函数（SRF），并说明二者区别。',
+        '随机扰动项 u 与样本残差 e 有何区别？为什么不能把二者完全等同？',
+        '在含截距的简单线性回归中，TSS、ESS、RSS 三者有什么关系？R² 如何计算？',
+        '已知 n=11、X̄=519.8、Ȳ=217.82、ΣXi²=3134543、ΣXiYi=1296836、ΣYi²=539512，求回归方程与 R²。',
+        '为什么个别值预测区间通常比平均值预测区间更宽？'
+      ],
+      stataApplications: [
+        {
+          title: '家庭收入与消费支出的简单线性回归',
+          desc: '录入 10 户家庭数据，画散点图与拟合线，估计回归并解释系数与检验结果。',
+          code: 'clear all\ninput X Y\n1000 888\n1500 1121\n2000 1340\n2500 1650\n3000 2179\n3500 2210\n4000 2398\n4500 2650\n5000 3021\n5500 3288\nend\nlabel variable X "家庭月可支配收入（元）"\nlabel variable Y "家庭月消费支出（元）"\ntwoway (scatter Y X) (lfit Y X)\nregress Y X\npredict yhat, xb\npredict ehat, resid\ntest X\nrvfplot, yline(0)'
+        },
+        {
+          title: '平均值预测与个别值预测',
+          desc: '在回归后增加两个预测点，分别计算平均值置信区间与个别值预测区间。',
+          code: 'regress Y X\nset obs 33\nreplace X = 6000 in 33\npredict yhat_new, xb\npredict se_mean, stdp\npredict se_ind, stdf\nscalar tcrit = invttail(e(df_r), 0.025)\ngen mean_lb = yhat_new - tcrit*se_mean\ngen mean_ub = yhat_new + tcrit*se_mean\ngen indiv_lb = yhat_new - tcrit*se_ind\ngen indiv_ub = yhat_new + tcrit*se_ind'
+        },
+        {
+          title: '地区截面数据的回归分析',
+          desc: '用 2021 年 31 个地区收入与消费数据，完成相关分析、回归估计与结果报告。',
+          code: 'describe\nsummarize Y X\ncorr Y X\nregress Y X\ntest X\nlincom X\ndisplay "R-squared = " e(r2)\ndisplay "F statistic = " e(F)'
+        }
       ]
     },
 
@@ -298,6 +348,32 @@ SE(individual) = sigmahat*sqrt[1 + X_f*inv(X'X)*X_f']</code></pre>
         '能计算 σ̂² = RSS/(n−k) 与系数标准误',
         '能区分 R² 与调整 R²、整体 F 与个别 t',
         '能从经济意义、统计意义和模型局限三方面评价回归结果'
+      ],
+      practiceQuestions: [
+        '在 Y=β1+β2X2+β3X3+u 中，β2 表示什么？为什么解释时要强调 X3 保持不变？',
+        '多元回归中的「线性」指对变量线性还是对参数线性？举例说明。',
+        '什么是完全多重共线性？为什么会导致 (X′X) 不可逆？',
+        '为什么多元回归中残差方差估计用 RSS/(n−k) 而不是 RSS/n？',
+        '为什么增加解释变量后 R² 不下降，而调整 R² 可能下降？',
+        '整体 F 检验显著，是否意味着所有解释变量的 t 检验都显著？举例说明。',
+        '已知 n=15 及各项离差平方和、离差乘积和，手工计算两个偏回归系数、截距、R² 与调整 R²。'
+      ],
+      stataApplications: [
+        {
+          title: '多元回归估计与结果解读',
+          desc: '估计多元模型，读取回归表并进行整体 F 检验与个别 t 检验。',
+          code: 'regress Y X2 X3\ndisplay "Adj R2 = " e(r2_a)\ntest X2 X3\ntest X3\nlincom X2'
+        },
+        {
+          title: '预测与残差分析',
+          desc: '给定解释变量取值进行点预测，并保存拟合值与残差。',
+          code: 'regress Y X2 X3\npredict yhat, xb\npredict resid1, resid\nlist Y X2 X3 yhat resid1 in 1/10'
+        },
+        {
+          title: '中国税收增长案例综合流程',
+          desc: '用 44 年时间序列数据完成设定、估计、检验、预测与模型局限讨论。',
+          code: 'tsset year\nregress tax gdp expend price\ntest gdp expend price\nestat vif\npredict taxhat, xb\npredict e, resid'
+        }
       ]
     },
 
@@ -380,7 +456,7 @@ SE(individual) = sigmahat*sqrt[1 + X_f*inv(X'X)*X_f']</code></pre>
         }
       ],
       exercises: [
-        { q: '完全共线性与不完全共线性有何区别？哪个导致 OLS 解不唯一？', a: '完全共线性指某解释变量可由其他变量精确线性表示，rank(X)<k、X′X 不可逆，参数不唯一；不完全共线性是近似线性关系，仍可估计但可能缺乏精度。只有完全共线性导致解不唯一。' },
+        { q: '完全共线性与不完全共线性有何区别？哪个导致 OLS 解不唯一？', a: '完全共线性指某解释变量可由其他变量精确线性表示，rank(X)&lt;k、X′X 不可逆，参数不唯一；不完全共线性是近似线性关系，仍可估计但可能缺乏精度。只有完全共线性导致解不唯一。' },
         { q: '为什么共线性不必然使 OLS 产生偏误？高 R²、低 t 值能证明共线性吗？', a: '只要零条件均值等假定成立，不完全共线性不导致 OLS 系统偏误，只是方差变大。高 R² 低 t 值是线索但不是证明，须结合 VIF 和经济背景判断。' },
         { q: '某辅助回归 R² = 0.96，计算 VIF 与标准误膨胀倍数。', a: 'VIF = 1/(1−0.96) = 25。其他条件相同时，方差膨胀 25 倍，标准误膨胀 √25 = 5 倍。' },
         { q: '为什么不能只看两两相关系数，或机械删除 VIF 最大的变量？', a: '多个变量的线性组合可导致共线性，即使单个相关系数不高。删去重要变量可能产生遗漏变量偏误。应根据研究对象、理论依据与数据诊断综合选择。' },
@@ -388,7 +464,7 @@ SE(individual) = sigmahat*sqrt[1 + X_f*inv(X'X)*X_f']</code></pre>
         { q: 'White 辅助回归含两个解释变量，完整平方与交叉项检验的自由度是多少？n=100、辅助 R²=0.15，做 5% 检验。', a: '含截距的完整辅助回归为 e² 对 X₁、X₂、X₁²、X₂²、X₁X₂，满秩时自由度 5。LM = nR² = 100×0.15 = 15，χ²(5) 的 5% 临界值为 11.070，15 > 11.070，拒绝同方差（P ≈ 0.0104）。' },
         { q: '若 Var(u|X) = σ²X（X>0），写出模型变换与 WLS 权重。', a: '方程两边（含截距列）都除以 √X，变换后误差 u/√X 为同方差。权重 w = 1/X，而不是 1/√X。' },
         { q: '比较 BP、White、G-Q、Glejser、ARCH 检验的思路。', a: 'BP 考察残差平方与指定变量或拟合值的关系；White 增加平方与交叉项；G-Q 对排序后两端组残差均方比较；Glejser 考察残差绝对值与变量的关系；ARCH 考察残差平方的滞后依赖。' },
-        { q: '某模型 DW = 0.80，dL = 1.10，dU = 1.54，判断一阶自相关；若 DW = 1.35 呢？', a: 'DW = 0.80 < dL = 1.10，拒绝无自相关，判定存在一阶正自相关。DW = 1.35 介于 dL 与 dU 之间，落入不可判定区，不能得出结论。DW 接近 2 不是正式通过检验的充分条件。' },
+        { q: '某模型 DW = 0.80，dL = 1.10，dU = 1.54，判断一阶自相关；若 DW = 1.35 呢？', a: 'DW = 0.80 &lt; dL = 1.10，拒绝无自相关，判定存在一阶正自相关。DW = 1.35 介于 dL 与 dU 之间，落入不可判定区，不能得出结论。DW 接近 2 不是正式通过检验的充分条件。' },
         { q: 'AR(1) 参数 ρ = 0.6，原模型截距 10、斜率 2，写出广义差分方程与 PW 首期变换。', a: '广义差分：Yₜ − 0.6Yₜ₋₁ = 4 + 2(Xₜ − 0.6Xₜ₋₁) + vₜ。PW 首期 Y、X、截距列都乘 √(1−0.36) = 0.8，即 0.8Y₁ = 10×0.8 + 2×0.8X₁ + 0.8u₁。' },
         { q: '为什么不能把异方差稳健标准误视为修正系数？它与 HAC 有何区别？', a: '稳健标准误只改变推断用的方差估计，不改变 OLS 系数本身，也不修复内生性或函数形式错误。HC 稳健方差处理异方差下的渐近推断；HAC 同时考虑异方差和一定形式的序列相关。' },
         { q: '模型修正完成后，应如何报告结论？', a: '报告基准模型、各项诊断的假设/统计量/自由度/P 值、处理方案及依据、修正后的系数和标准误、残差或诊断对照、样本与识别局限。不能以显著性提高或 R² 增加替代诊断。' }
@@ -399,6 +475,31 @@ SE(individual) = sigmahat*sqrt[1 + X_f*inv(X'X)*X_f']</code></pre>
         '能写出常用异方差检验的思路与 WLS 权重',
         '能计算 DW 并判断自相关，知道 h 检验的适用条件',
         '能区分稳健标准误与系数修正，说明 HAC 的作用'
+      ],
+      practiceQuestions: [
+        '完全共线性与不完全共线性有何区别？哪个导致 OLS 解不唯一？',
+        '某辅助回归 R²=0.96，计算 VIF 与标准误膨胀倍数。',
+        '为什么不能只看两两相关系数，或机械删除 VIF 最大的变量？',
+        '异方差与自相关分别违反哪个经典假定？经典标准误一定偏小吗？',
+        'White 辅助回归含两个解释变量，完整平方与交叉项检验的自由度是多少？n=100、辅助 R²=0.15，做 5% 检验。',
+        '某模型 DW=0.80，dL=1.10，dU=1.54，判断一阶自相关；若 DW=1.35 呢？'
+      ],
+      stataApplications: [
+        {
+          title: '多重共线性诊断',
+          desc: '估计回归后计算方差膨胀因子，判断解释变量间是否存在严重共线性。',
+          code: 'reg y labor irrig fert invest machine\nestat vif\ncorr labor irrig fert invest machine'
+        },
+        {
+          title: '异方差检验与稳健推断',
+          desc: '画残差图，做 BP 与 White 检验，并用稳健标准误重新估计。',
+          code: 'reg y x1 x2\npredict e, resid\nrvfplot, yline(0)\nestat hettest, iid\nestat imtest, white\nreg y x1 x2, vce(robust)'
+        },
+        {
+          title: '自相关诊断与广义差分',
+          desc: '声明时间序列，做 DW 与 BG 检验，用普莱斯-Winsten 变换估计。',
+          code: 'tsset year\nreg y x\nestat dwatson\nestat bgodfrey, lags(1)\nprais y x\nnewey y x, lag(1)'
+        }
       ]
     },
 
@@ -496,7 +597,7 @@ estat overid</code></pre>
         { q: '库伊克变换：Yₜ = 10 + 2Xₜ + 1.2Xₜ₋₁ + 0.72Xₜ₋₂ + … + uₜ。求 λ、变换后截距、长期乘数与平均滞后期。', a: 'λ = 1.2/2 = 0.6。滞后一期乘 0.6 后由原式减去：Yₜ = 4 + 2Xₜ + 0.6Yₜ₋₁ + (uₜ−0.6uₜ₋₁)。长期乘数 = 2/(1−0.6) = 5；平均滞后期 = λ/(1−λ) = 1.5 期；调整速度 1−λ = 0.4。' },
         { q: '自适应预期：Yₜ = 20 + 4Xₜ* + uₜ，Xₜ* = 0.3Xₜ + 0.7Xₜ₋₁*。推导约化模型并求短期、长期乘数。', a: 'Yₜ − 0.7Yₜ₋₁ = 20(1−0.7) + 4×0.3Xₜ + uₜ−0.7uₜ₋₁，即 Yₜ = 6 + 1.2Xₜ + 0.7Yₜ₋₁ + uₜ−0.7uₜ₋₁。适应系数 γ = 0.3，短期乘数 1.2，长期乘数 = 1.2/(1−0.7) = 4。' },
         { q: '局部调整：目标库存 Yₜ* = 50 + 5Xₜ + uₜ，δ = 0.4。推导实际库存动态模型并求调整速度与长期乘数。', a: 'Yₜ−Yₜ₋₁ = 0.4(Yₜ*−Yₜ₋₁)，代入得 Yₜ = 20 + 2Xₜ + 0.6Yₜ₋₁ + 0.4uₜ。调整速度 δ=0.4（每期弥合 40% 目标缺口），短期乘数 2，长期乘数 = 2/(1−0.6) = 5。' },
-        { q: 'n=60，DW 统计量 d=1.50，滞后 Y 系数的 SE=0.08，计算 h 并判断 5% 结论。', a: '1−60×0.08² = 0.616，h = (1−1.50/2)·√(60/0.616) ≈ 2.467。|h| > 1.96，5% 水平拒绝"无一阶自相关"原假设。若 SE=0.14，则 1−60×0.0196 = −0.176 < 0，h 统计量无法构造，不能使用该检验。' },
+        { q: 'n=60，DW 统计量 d=1.50，滞后 Y 系数的 SE=0.08，计算 h 并判断 5% 结论。', a: '1−60×0.08² = 0.616，h = (1−1.50/2)·√(60/0.616) ≈ 2.467。|h| > 1.96，5% 水平拒绝"无一阶自相关"原假设。若 SE=0.14，则 1−60×0.0196 = −0.176 &lt; 0，h 统计量无法构造，不能使用该检验。' },
         { q: '工具变量法为什么可能有效？需满足哪些条件？', a: '令 Zₜ₋₁ 为第一阶段拟合值的滞后值。若 E(X₁,ₜ₋₁uₜ)=E(X₂,ₜ₋₁uₜ)=0 且第一阶段系数收敛到常数，则 E(Zₜ₋₁uₜ)=0；若 Zₜ₋₁ 与 Yₜ₋₁ 在控制当期 X 后仍相关，就提供了识别 β₃ 的外生变异。条件是相关性、外生性与排除限制，且当期 X 也须外生。' }
       ],
       checklist: [
@@ -506,6 +607,31 @@ estat overid</code></pre>
         '能推导三类一阶自回归机制及误差结构',
         '能说明工具变量三条件，会计算 Durbin h 并知道适用条件',
         '能在同样本上比较 AIC/BIC 判断 ARDL 滞后结构'
+      ],
+      practiceQuestions: [
+        '什么是滞后现象？产生滞后现象的主要原因有哪些？',
+        '对分布滞后模型估计存在哪些困难？实际应用中如何处理？',
+        '库伊克、自适应预期与局部调整模型有哪些共性与不同？',
+        '检验一阶自回归模型扰动项自相关，为什么用德宾 h 而不用 DW？',
+        '有限分布滞后 Cₜ=100+0.4Iₜ+0.3Iₜ₋₁+0.2Iₜ₋₂+uₜ，收入一次性增加 1000 元，各期消费变动多少？',
+        '若 Var(u|X)=σ²X，写出模型变换与 WLS 权重。'
+      ],
+      stataApplications: [
+        {
+          title: '分布滞后模型估计',
+          desc: '生成滞后项，用经验加权与阿尔蒙多项式估计有限分布滞后。',
+          code: 'tsset year\ngen LI = L.I\ngen L2I = L2.I\nreg C I LI L2I\nestat dwatson'
+        },
+        {
+          title: '工具变量法处理滞后因变量内生性',
+          desc: '用滞后解释变量作工具变量进行 2SLS 估计并做诊断。',
+          code: 'ivregress 2sls y x1 x2 (L.y = L.x1 L.x2)\nestat firststage\nestat overid'
+        },
+        {
+          title: 'ARDL 与信息准则选阶',
+          desc: '在不同滞后阶数模型上比较 AIC/BIC，计算短期与长期乘数。',
+          code: 'tsset t\nvarsoc y x\nreg y L.y x L.x\nestimates store m1\nreg y L.y L2.y x L.x L2.x\nestimates store m2\nestat ic'
+        }
       ]
     },
 
@@ -591,6 +717,31 @@ reg weight i.foreign</code></pre>
         '能计算并解释交互效应',
         '能用虚拟变量做结构变化检验与分段线性回归',
         '能说出 LPM 的局限与 Logit 的基本解释'
+      ],
+      practiceQuestions: [
+        '定性因素有 m 个互斥类别，含截距项的模型中应设置几个虚拟变量？为什么？',
+        '以 auto.dta 回归 weight 对 i.foreign，截距 3317.115、foreign 系数 −1001.206，如何解释？',
+        '设 Y=50+5D₁+8D₂+12D₁D₂+u，求四种组合的条件均值并解释交互项。',
+        '加法形式与乘法形式（含 D·X）有什么区别？',
+        '线性概率模型有哪些主要问题？Logit 模型如何改进？',
+        '如何用虚拟变量做结构变化检验？'
+      ],
+      stataApplications: [
+        {
+          title: '虚拟变量设置与组间均值比较',
+          desc: '用 auto 数据比较国产车与进口车重量，理解基准组与虚拟变量陷阱。',
+          code: 'sysuse auto.dta, clear\nmean weight if foreign==0\nmean weight if foreign==1\nreg weight i.foreign'
+        },
+        {
+          title: '乘法形式与结构变化检验',
+          desc: '加入虚拟变量与定量变量交互项，检验两组截距与斜率差异。',
+          code: 'gen DX = D*X\nreg Y X D DX\ntest D DX\ntest DX\ntest D'
+        },
+        {
+          title: '季度虚拟变量与联合检验',
+          desc: '以第一季度为基准设置三个季度虚拟变量，检验季节效应。',
+          code: 'reg Y X Q2 Q3 Q4\ntest Q2 Q3 Q4\ngen XQ2=X*Q2\ngen XQ3=X*Q3\ngen XQ4=X*Q4\nreg Y X XQ2 XQ3 XQ4\ntest XQ2 XQ3 XQ4'
+        }
       ]
     },
 
@@ -677,6 +828,31 @@ reg weight i.foreign</code></pre>
         '能说出 DW、LM、RESET 的原假设与局限',
         '能区分解释变量与被解释变量测量误差的后果',
         '能说明工具变量的相关性与外生性/排除性条件'
+      ],
+      practiceQuestions: [
+        '真实模型 Y=1+2X₁+0.8X₂+u，Cov(X₁,X₂)=−2，Var(X₁)=4，遗漏 X₂ 时 X₁ 系数的概率极限是多少？',
+        '遗漏变量偏误的方向由什么决定？',
+        '加入与消费无关的地区编号 X₂，属于欠拟合还是过拟合？主要后果是什么？',
+        'RESET 检验的原假设是什么？不拒绝原假设能否说明模型完全正确？',
+        '解释变量与被解释变量的经典测量误差后果有何不同？',
+        '想用地方贫困人口数作财政拨款的工具变量，需满足什么条件？有何风险？'
+      ],
+      stataApplications: [
+        {
+          title: '遗漏变量与 RESET 检验',
+          desc: '提取残差画时序图，做 DW、LM 与 RESET 检验，判断设定问题。',
+          code: 'tsset year\nreg im gdp\npredict e, resid\ntwoway line e year, yline(0)\nestat dwatson\nreg e gdp exchange\nscalar LM = e(N)*e(r2)\ndisplay LM\nreg im gdp\nestat ovtest'
+        },
+        {
+          title: 'DW 检验与模型比较',
+          desc: '对农业生产数据估计三个模型，比较残差一阶自相关。',
+          code: 'use fertilizer.dta, clear\ntsset year\nreg output fertilizer area population\nestat dwatson\nreg output fertilizer area\nestat dwatson\nreg output fertilizer\nestat dwatson'
+        },
+        {
+          title: '测量误差残差辅助检验',
+          desc: '把可疑变量对辅助变量回归取残差，加入结果方程检验。',
+          code: 'reg x z\npredict e, resid\nreg y x controls e, vce(robust)\nivregress 2sls y controls (x=z), vce(robust)'
+        }
       ]
     },
 
@@ -796,6 +972,31 @@ vecstable                             // 系统稳定性</code></pre>
         '能区分 EG 两步法与 Johansen 检验的适用条件',
         '能解释 ECM/VECM 误差修正项并做残差与稳定性诊断',
         '能按规范流程完成一次完整的时间序列实证分析'
+      ],
+      practiceQuestions: [
+        '什么是伪回归？为什么非平稳变量间可能出现高 R²？',
+        '某变量 Z 的水平序列不能拒绝单位根，一阶差分拒绝单位根，Z 的单整阶数是多少？',
+        'ADF 检验的原假设是什么？统计量越大越好还是越小越好？',
+        'EG 两步法的第二步为什么不能用普通 ADF 临界值？',
+        '什么情况下应使用 Johansen 检验而不是 EG 两步法？',
+        'ECM 中误差修正项系数为负且显著，说明什么？'
+      ],
+      stataApplications: [
+        {
+          title: '平稳性与单整阶数判断',
+          desc: '声明时间变量，画趋势图，对水平与一阶差分序列做 ADF 检验。',
+          code: 'tsset year\ntsline lnY lnX\ndfuller lnY, lags(1) trend\ndfuller lnX, lags(1) trend\ngen dlnY = D.lnY\ndfuller dlnY, lags(1) drift'
+        },
+        {
+          title: 'EG 两步法与误差修正模型',
+          desc: '估计长期关系，检验协整残差，建立 ECM。',
+          code: 'egranger lnY lnX, lags(1) trend regress\nreg lnY lnX\npredict ect_yx, resid\nreg dlnY dlnX L.ect_yx'
+        },
+        {
+          title: 'Johansen 协整与 VECM 诊断',
+          desc: '用三变量系统选滞后阶数、检验协整秩、估计 VECM 并做稳定性诊断。',
+          code: 'varsoc lnGDP lnConsume lnEmploy\nvecrank lnGDP lnConsume lnEmploy, lags(3) trend max\nvec lnGDP lnConsume lnEmploy, lags(3) trend\nveclmar\nvecstable'
+        }
       ]
     },
 
@@ -869,6 +1070,31 @@ estat overid          // 过度识别检验</code></pre>
         '能区分恰好识别、识别不足与过度识别',
         '能用 ivregress 2sls 估计并解释两阶段结果',
         '能做 Sargan 检验与弱工具变量诊断，知道处理思路'
+      ],
+      practiceQuestions: [
+        '内生性产生的主要原因有哪些？为什么 OLS 会不一致？',
+        '工具变量必须满足哪两个条件？',
+        '什么是恰好识别、识别不足与过度识别？',
+        'Sargan 检验的原假设是什么？为什么只能用于过度识别模型？',
+        '什么是弱工具变量？如何诊断？发现后有哪些处理思路？',
+        '用 length 和 headroom 作 weight 的工具变量估计 price 方程，写出命令并说明 first 选项作用。'
+      ],
+      stataApplications: [
+        {
+          title: '两阶段最小二乘法（2SLS）',
+          desc: '以 auto 数据为例，用 length 与 headroom 作 weight 的工具变量。',
+          code: 'sysuse auto.dta, clear\nivregress 2sls price mpg (weight = length headroom), first\nestat firststage\nestat overid'
+        },
+        {
+          title: '弱工具变量诊断',
+          desc: '查看第一阶段 F 统计量，判断工具变量是否与内生变量强相关。',
+          code: 'ivregress 2sls price mpg (weight = length headroom), first\nestat firststage\ndisplay "经验准则：第一阶段 F > 10"'
+        },
+        {
+          title: '过度识别约束检验',
+          desc: '检验多个工具变量是否都与误差项不相关。',
+          code: 'ivregress 2sls price mpg (weight = length headroom)\nestat overid'
+        }
       ]
     },
 
@@ -941,7 +1167,7 @@ hausman FE RE, constant sigmamore</code></pre>
         { q: '固定效应模型有哪些估计方法？', a: '组内估计（对每个个体去均值后 OLS）与 LSDV（最小二乘虚拟变量法，加入个体虚拟变量）。两者在大样本下等价；组内估计更便捷，LSDV 可直接检验个体效应是否显著。' },
         { q: '豪斯曼检验的原假设是什么？为什么 FE 总是 Consistent 而 RE 不一定？', a: '原假设 H₀: uᵢ 与 xᵢₜ、zᵢ 不相关，即随机效应模型正确。FE 通过组内变换消掉了不随时间变化的个体效应 uᵢ，无论 H₀ 是否成立都一致；RE 把 uᵢ 放入复合扰动项，只有当 H₀ 成立（uᵢ 与解释变量不相关）时才一致。' },
         { q: '传统豪斯曼检验为什么在异方差下不适用？如何解决？', a: '传统检验假定 H₀ 下 RE 最有效率，这要求扰动项同方差；异方差下 RE 不再最有效率，检验统计量失效。可用异方差稳健的检验，如先 <code>quietly xtreg y x, r</code> 再运行 <code>xtoverid</code>（Sargan-Hansen 统计量）。' },
-        { q: '案例中稳健豪斯曼检验 Sargan-Hansen 统计量 20.403，p = 0.0010，应如何决策？', a: 'p = 0.0010 < 0.05，强烈拒绝"个体效应与解释变量不相关"的随机效应原假设，说明 RE 估计不一致，应选择固定效应模型。' },
+        { q: '案例中稳健豪斯曼检验 Sargan-Hansen 统计量 20.403，p = 0.0010，应如何决策？', a: 'p = 0.0010 &lt; 0.05，强烈拒绝"个体效应与解释变量不相关"的随机效应原假设，说明 RE 估计不一致，应选择固定效应模型。' },
         { q: '固定效应模型能估计不随时间变化的变量（如性别）的系数吗？为什么？', a: '不能。组内变换会消去所有不随时间变化的个体特征 zᵢ，因此 FE 无法估计其系数；若要估计这类变量的影响，需使用随机效应模型或其它方法（如 Mundlak 设定）。豪斯曼检验统计量自由度 K 也只含随时间变化的解释变量个数。' },
         { q: '面板数据中声明个体变量 province、时间变量 year 的命令是什么？', a: '<code>xtset province year</code>。声明后才能使用滞后算子、差分算子以及 xtreg 等面板命令。' }
       ],
@@ -951,6 +1177,31 @@ hausman FE RE, constant sigmamore</code></pre>
         '能用 xtreg 做混合回归、组内估计与 LSDV 估计',
         '能说明豪斯曼检验的原假设与决策规则',
         '知道传统检验在异方差下的局限与稳健检验方法'
+      ],
+      practiceQuestions: [
+        '面板数据模型分为哪三类？混合回归的主要问题是什么？',
+        '写出个体效应模型并说明复合扰动项的构成。',
+        '固定效应模型有哪些估计方法？',
+        '豪斯曼检验的原假设是什么？为什么 FE 总是一致而 RE 不一定？',
+        '传统豪斯曼检验为什么在异方差下不适用？如何解决？',
+        '固定效应模型能估计不随时间变化的变量（如性别）的系数吗？为什么？'
+      ],
+      stataApplications: [
+        {
+          title: '面板数据设定与混合回归',
+          desc: '声明面板结构，做混合回归并比较个体效应模型。',
+          code: 'xtset province year\nreg y x1 x2 x3\nxtreg y x1 x2 x3, fe r\nxtreg y x1 x2 x3, re'
+        },
+        {
+          title: '固定效应与豪斯曼检验',
+          desc: '分别估计 FE 与 RE，存储结果后做传统豪斯曼检验。',
+          code: 'xtreg y x1 x2 x3, fe\nestimates store FE\nxtreg y x1 x2 x3, re\nestimates store RE\nhausman FE RE, constant sigmamore'
+        },
+        {
+          title: '稳健豪斯曼检验',
+          desc: '用 xtoverid 在异方差情形下检验固定效应与随机效应。',
+          code: 'ssc install xtoverid\nquietly xtreg y x1 x2 x3, r\nxtoverid'
+        }
       ]
     },
 
@@ -1036,6 +1287,31 @@ esttab m1 m2 using result.rtf, replace star(* 0.1 ** 0.05 *** 0.01)</code></pre>
         '能说明模型设定的要求与数据处理的要点',
         '能完成估计、四类检验与必要的模型调整',
         '能区分统计显著性、经济显著性与因果解释'
+      ],
+      practiceQuestions: [
+        '一份实证项目课程论文的研究结果报告应包括哪些主要部分？每部分写什么？',
+        '选题时应注意哪些问题？',
+        '模型设定有哪两条思路？设定需满足哪些要求？',
+        '计量经济模型的主要检验包括哪四类？',
+        '为什么结果分析部分要记录重新估计、重新检验和重新调整的过程？',
+        '如何区分统计显著性、经济显著性和因果解释？'
+      ],
+      stataApplications: [
+        {
+          title: '描述统计与相关矩阵',
+          desc: '报告数据来源、变量口径与描述性统计，做初步分析。',
+          code: 'sysuse auto, clear\ndescribe\nsummarize\ncorr price mpg weight'
+        },
+        {
+          title: '多模型估计与结果存储',
+          desc: '估计多个模型并用 esttab 输出规范的结果表格。',
+          code: 'reg price mpg\nest store m1\nreg price mpg weight\nest store m2\nreg price mpg weight foreign\nest store m3\nesttab m1 m2 m3 using result.rtf, replace star(* 0.1 ** 0.05 *** 0.01)'
+        },
+        {
+          title: '回归诊断与结果解释',
+          desc: '在基准模型上做诊断检验，并保存系数与返回值用于报告。',
+          code: 'reg price mpg weight\ndisplay _b[weight]\ndisplay _se[weight]\npredict e, resid\nrvfplot, yline(0)\nestat vif'
+        }
       ]
     }
 

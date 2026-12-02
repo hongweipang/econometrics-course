@@ -64,6 +64,14 @@ function toast(msg){
   toast._t = setTimeout(()=>el.classList.remove('show'), 1900);
 }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fallbackCopy(text, done){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }
+  catch(e){ toast('复制失败，请手动选择代码'); }
+  document.body.removeChild(ta);
+}
 
 /* ---------- 渲染：侧边栏 / 首页 ---------- */
 function renderNav(){
@@ -93,12 +101,15 @@ function renderHome(){
     return s + c.checklist.filter((_,i)=>p.checks[i]).length;
   },0);
   const totalEx = COURSE.chapters.reduce((s,c)=>s+c.exercises.length,0);
+  const totalPQ = COURSE.chapters.reduce((s,c)=>s+c.practiceQuestions.length,0);
+  const totalApp = COURSE.chapters.reduce((s,c)=>s+c.stataApplications.length,0);
   const doneCh = COURSE.chapters.filter(c=>chRatio(c.id)>=.999).length;
 
   $('#statsRow').innerHTML = `
     <div class="stat-card"><div class="stat-num">${COURSE.chapters.length}</div><div class="stat-label">章节总数</div></div>
-    <div class="stat-card"><div class="stat-num">${totalEx}</div><div class="stat-label">配套练习题</div></div>
-    <div class="stat-card"><div class="stat-num">${totalItems}</div><div class="stat-label">自检知识点</div></div>
+    <div class="stat-card"><div class="stat-num">${totalEx}</div><div class="stat-label">知识点再理解</div></div>
+    <div class="stat-card"><div class="stat-num">${totalPQ}</div><div class="stat-label">章节练习题</div></div>
+    <div class="stat-card"><div class="stat-num">${totalApp}</div><div class="stat-label">Stata 理论应用</div></div>
     <div class="stat-card"><div class="stat-num">${Math.round(ratio*100)}%</div><div class="stat-label">已完成 ${doneItems} 项 · ${doneCh} 章通关</div></div>
   `;
 
@@ -185,7 +196,7 @@ function openChapter(id){
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2>✎ 配套练习</h2><span class="badge">${ch.exercises.length} 题 · 点击展开答案</span></div>
+      <div class="panel-head"><h2>✎ 知识点再理解</h2><span class="badge">${ch.exercises.length} 题 · 点击展开答案</span></div>
       <div class="panel-body">
         ${ch.exercises.map((ex,i)=>`
           <div class="ex-item">
@@ -195,6 +206,35 @@ function openChapter(id){
               <button class="ex-toggle" data-ex="${i}">${p.answers[i]?'收起答案':'查看答案'}</button>
             </div>
             <div class="ex-answer ${p.answers[i]?'open':''}" data-ans="${i}">${ex.a}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>✏ 章节练习题</h2><span class="badge">${ch.practiceQuestions.length} 题 · 仅展示题目，不给答案</span></div>
+      <div class="panel-body">
+        <div class="callout tip"><b>使用建议</b>　先独立审题并写出思路，再回到"知识点再理解"对照答案检验。本板块只提供题目，不附参考答案。</div>
+        ${ch.practiceQuestions.map((q,i)=>`
+          <div class="pq-item">
+            <div class="pq-num">${i+1}</div>
+            <div class="pq-q">${esc(q)}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>▣ 理论应用</h2><span class="badge">${ch.stataApplications.length} 项 · Stata 操作设计</span></div>
+      <div class="panel-body">
+        <div class="callout tip"><b>说明</b>　把本章理论方法落到 Stata 实操。代码可在已安装 Stata 的环境中直接运行；点击代码块可复制。</div>
+        ${ch.stataApplications.map((a,i)=>`
+          <div class="app-item">
+            <div class="app-head">
+              <span class="app-num">应用 ${i+1}</span>
+              <h3>${esc(a.title)}</h3>
+              <button class="app-copy" data-copy="${i}">复制代码</button>
+            </div>
+            <p class="app-desc">${esc(a.desc)}</p>
+            <pre class="app-code" data-code="${i}"><code>${esc(a.code)}</code></pre>
           </div>`).join('')}
       </div>
     </div>
@@ -265,6 +305,18 @@ function bindChapterEvents(id){
       updateChapterUI(id);
       renderNav();
       updateTopProgress();
+    });
+  });
+
+  view.querySelectorAll('[data-copy]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i = btn.dataset.copy;
+      const codeEl = view.querySelector(`[data-code="${i}"] code`);
+      const text = codeEl ? codeEl.textContent : '';
+      const done = ()=>{ btn.textContent='已复制'; toast('代码已复制到剪贴板'); setTimeout(()=>btn.textContent='复制代码',1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+      }else{ fallbackCopy(text,done); }
     });
   });
 

@@ -161,7 +161,7 @@ a{color:inherit}
 .book-meta b{color:var(--brand-deep);font-weight:700;margin-right:4px}
 .book-info p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
 
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 34px}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 34px}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
 .stat-num{font-size:28px;font-weight:800;color:var(--brand);line-height:1.1}
 .stat-label{font-size:12px;color:var(--muted);margin-top:5px}
@@ -319,6 +319,32 @@ ol.plain li,ul.plain li{margin:5px 0;padding-left:3px}
 .ex-answer.open{display:block;padding-top:12px}
 .ex-answer::before{content:"参考答案：";color:var(--teal);font-weight:700}
 
+/* 章节练习题（仅题目，无答案） */
+.pq-item{
+  display:flex;gap:12px;padding:13px 15px;border:1px solid var(--line);
+  border-radius:9px;margin-bottom:9px;background:var(--surface-2);
+}
+.pq-num{
+  width:25px;height:25px;flex:none;border-radius:7px;background:var(--gold-soft);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;margin-top:1px;
+}
+.pq-q{flex:1;font-size:13.5px;line-height:1.8;color:var(--ink)}
+
+/* 理论应用（Stata 操作设计） */
+.app-item{border:1px solid var(--line);border-radius:11px;margin-bottom:13px;overflow:hidden;background:var(--surface-2)}
+.app-item:last-child{margin-bottom:0}
+.app-head{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#f0f4fa;border-bottom:1px solid var(--line)}
+.app-num{font-size:10.5px;color:var(--brand);background:var(--brand-soft);padding:2px 9px;border-radius:99px;flex:none}
+.app-head h3{margin:0;font-size:13.5px;font-weight:700;flex:1;color:var(--brand-deep)}
+.app-copy{
+  flex:none;border:1px solid #c9d8f2;background:#fff;color:var(--brand);
+  border-radius:7px;padding:4px 10px;font-size:11.5px;transition:.15s;
+}
+.app-copy:hover{background:var(--brand-soft)}
+.app-desc{margin:12px 15px 4px;font-size:12.5px;color:var(--ink-2);line-height:1.75}
+.app-code{margin:8px 15px 15px;font-size:12px}
+
 /* 自检清单 */
 .check-item{
   display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid var(--line);
@@ -360,7 +386,7 @@ ol.plain li,ul.plain li{margin:5px 0;padding-left:3px}
   :root{--sidebar-w:230px}
   .main{padding:24px 24px 70px}
   .hero{padding:40px 36px}
-  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:760px){
   .menu-toggle{display:block}
