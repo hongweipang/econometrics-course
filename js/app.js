@@ -135,10 +135,14 @@ function renderHome(){
   const last = highestStarted();
   const cont = $('#continueBtn');
   if(last){
-    cont.style.display = 'inline-block';
+    cont.classList.remove('idle');
     cont.onclick = ()=>openChapter(last);
   }else{
-    cont.style.display = 'none';
+    cont.classList.add('idle');
+    cont.onclick = ()=>{
+      toast('还没有学习记录，先带你从第一章开始');
+      openChapter(1);
+    };
   }
 }
 
