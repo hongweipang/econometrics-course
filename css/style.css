@@ -319,7 +319,7 @@ ol.plain li,ul.plain li{margin:5px 0;padding-left:3px}
 .ex-answer.open{display:block;padding-top:12px}
 .ex-answer::before{content:"参考答案：";color:var(--teal);font-weight:700}
 
-/* 章节练习题（仅题目，无答案） */
+/* 拓展练习（仅题目，无答案） */
 .pq-item{
   display:flex;gap:12px;padding:13px 15px;border:1px solid var(--line);
   border-radius:9px;margin-bottom:9px;background:var(--surface-2);
@@ -329,7 +329,22 @@ ol.plain li,ul.plain li{margin:5px 0;padding-left:3px}
   color:var(--gold);display:flex;align-items:center;justify-content:center;
   font-size:11.5px;font-weight:700;margin-top:1px;
 }
-.pq-q{flex:1;font-size:13.5px;line-height:1.8;color:var(--ink)}
+.pq-main{flex:1;min-width:0}
+.pq-q{font-size:13.5px;line-height:1.8;color:var(--ink)}
+.pq-hint-btn{
+  margin-top:7px;border:1px solid #f0d9a8;background:#fffdf7;color:var(--gold);
+  border-radius:6px;padding:3px 10px;font-size:11.5px;transition:.15s;
+}
+.pq-hint-btn:hover,.pq-hint-btn.open{background:var(--gold-soft);border-color:#e5c77e}
+.pq-hint{
+  display:none;margin-top:9px;padding:10px 13px;border-radius:8px;
+  background:var(--gold-soft);border-left:3px solid var(--gold);
+  font-size:12.5px;line-height:1.75;color:#6b5010;
+}
+.pq-hint.open{display:block}
+.pq-hint-label{
+  display:inline-block;font-weight:700;color:var(--gold);margin-right:8px;
+}
 
 /* 理论应用（Stata 操作设计） */
 .app-item{border:1px solid var(--line);border-radius:11px;margin-bottom:13px;overflow:hidden;background:var(--surface-2)}

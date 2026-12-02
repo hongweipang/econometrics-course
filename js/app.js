@@ -108,7 +108,7 @@ function renderHome(){
   $('#statsRow').innerHTML = `
     <div class="stat-card"><div class="stat-num">${COURSE.chapters.length}</div><div class="stat-label">章节总数</div></div>
     <div class="stat-card"><div class="stat-num">${totalEx}</div><div class="stat-label">知识点再理解</div></div>
-    <div class="stat-card"><div class="stat-num">${totalPQ}</div><div class="stat-label">章节练习题</div></div>
+    <div class="stat-card"><div class="stat-num">${totalPQ}</div><div class="stat-label">拓展练习</div></div>
     <div class="stat-card"><div class="stat-num">${totalApp}</div><div class="stat-label">Stata 理论应用</div></div>
     <div class="stat-card"><div class="stat-num">${Math.round(ratio*100)}%</div><div class="stat-label">已完成 ${doneItems} 项 · ${doneCh} 章通关</div></div>
   `;
@@ -211,13 +211,19 @@ function openChapter(id){
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2>✏ 章节练习题</h2><span class="badge">${ch.practiceQuestions.length} 题 · 仅展示题目，不给答案</span></div>
+      <div class="panel-head"><h2>✏ 拓展练习</h2><span class="badge">${ch.practiceQuestions.length} 题 · 不给答案，可提供思路提示</span></div>
       <div class="panel-body">
-        <div class="callout tip"><b>使用建议</b>　先独立审题并写出思路，再回到"知识点再理解"对照答案检验。本板块只提供题目，不附参考答案。</div>
+        <div class="callout tip"><b>使用建议</b>　本板块按配套练习册中的拓展（补充）练习编排，不提供答案。卡住时点「查看提示」获取思路点拨，再独立完成；做完可回到"知识点再理解"和原始练习册核对。</div>
         ${ch.practiceQuestions.map((q,i)=>`
           <div class="pq-item">
             <div class="pq-num">${i+1}</div>
-            <div class="pq-q">${esc(q)}</div>
+            <div class="pq-main">
+              <div class="pq-q">${esc(q)}</div>
+              <button class="pq-hint-btn" data-hint="${i}">查看提示</button>
+              <div class="pq-hint" data-hintbody="${i}">
+                <span class="pq-hint-label">思路提示</span>${esc(ch.practiceHints[i] || '')}
+              </div>
+            </div>
           </div>`).join('')}
       </div>
     </div>
@@ -305,6 +311,17 @@ function bindChapterEvents(id){
       updateChapterUI(id);
       renderNav();
       updateTopProgress();
+    });
+  });
+
+  view.querySelectorAll('[data-hint]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i = btn.dataset.hint;
+      const body = view.querySelector(`[data-hintbody="${i}"]`);
+      const willOpen = !body.classList.contains('open');
+      body.classList.toggle('open', willOpen);
+      btn.classList.toggle('open', willOpen);
+      btn.textContent = willOpen ? '收起提示' : '查看提示';
     });
   });
 
