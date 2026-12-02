@@ -169,8 +169,8 @@ function openChapter(id){
       </div>
       <div class="ch-header-tags">${ch.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
       <div class="ch-header-meta">
-        <a class="meta-link" href="${ch.sourceUrl}" target="_blank" rel="noopener">📄 原始课件：${esc(ch.sourceTitle)} ↗</a>
-        ${ch.practiceUrl ? `<a class="meta-link dim" href="${ch.practiceUrl}" target="_blank" rel="noopener">📘 配套练习册：${esc(ch.practiceTitle)} ↗</a>` : ''}
+        <a class="meta-link" href="${ch.sourceUrl}" target="_blank" rel="noopener">📄 原始课件（PDF）：${esc(ch.sourceTitle)} ↗</a>
+        ${ch.practiceUrl ? `<a class="meta-link do" href="${ch.practiceUrl}" target="_blank" rel="noopener" download>📘 案例DO文档：${esc(ch.practiceTitle)}（点击下载）↓</a>` : ''}
       </div>
       <div class="goals-box">
         <h3>本章学习目标</h3>
